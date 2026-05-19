@@ -98,6 +98,7 @@ const enUS: TranslationDict = {
     scheduledTasks: 'Scheduled Tasks',
     triggers: 'Triggers',
     toolbox: 'Toolbox',
+    appCenter: 'App Center',
     recents: 'Recents',
     searchPlaceholder: 'Search chats...',
     noSessionsYet: 'No sessions yet',

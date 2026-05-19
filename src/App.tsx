@@ -9,6 +9,7 @@ import ChatView from '@/components/chat/ChatView';
 import AutomationView from '@/components/automation/AutomationView';
 import SystemSettingsView from '@/components/settings/SystemSettingsModal';
 import ToolboxView from '@/components/settings/ToolboxModal';
+import AppCenterView from '@/apps/app-center';
 import RightPanel from '@/components/panel/RightPanel';
 import ToastContainer from '@/components/common/ToastContainer';
 import { registerBuiltinTools } from '@/core/tools/builtins';
@@ -413,6 +414,7 @@ function App() {
         <main className={cn('flex-1 min-w-0 bg-[var(--abu-bg-base)]', mac ? 'pt-11' : 'pt-8')}>
           {viewMode === 'automation' && <AutomationView />}
           {viewMode === 'toolbox' && <ToolboxView />}
+          {viewMode === 'app-center' && <AppCenterView />}
           {viewMode === 'settings' && <SystemSettingsView />}
           {(viewMode === 'chat' || !viewMode) && <ChatView />}
         </main>

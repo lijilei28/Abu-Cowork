@@ -16,10 +16,17 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  optimizeDeps: {
+    // react-syntax-highlighter 同时包含 highlight.js 和 Prism 两套代码。
+    // 项目只用了 PrismLight + prism 子路径导入，预打包 barrel index.js
+    // 会把 highlight.js 动态 import 拉进来导致 Vite 解析失败。
+    exclude: ['react-syntax-highlighter'],
+  },
   clearScreen: false,
   server: {
     host: host || false,
     port: 5173,
+
     strictPort: true,
     hmr: host ? { protocol: 'ws', host, port: 5174 } : undefined,
     watch: {
@@ -50,14 +57,4 @@ export default defineConfig({
         // zustand's `create` was landing in the main chunk while imChannelStore
         // (and other stores) imported it from there, creating a circular dep that
         // caused `create` to be undefined at store-module evaluation time →
-        // "ve is not a function" → white screen on Windows before React mounts.
-        // Pinning zustand + immer to their own leaf chunk breaks the cycle.
-        manualChunks(id) {
-          if (id.includes('/node_modules/zustand/') || id.includes('/node_modules/immer/')) {
-            return 'vendor-state';
-          }
-        },
-      },
-    },
-  },
-})
+        // "ve is not a function" → white scree

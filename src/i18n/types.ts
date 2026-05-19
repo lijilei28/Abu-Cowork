@@ -124,6 +124,7 @@ export interface TranslationDict {
     scheduledTasks: string;
     triggers: string;
     toolbox: string;
+    appCenter: string;
     recents: string;
     searchPlaceholder: string;
     noSessionsYet: string;

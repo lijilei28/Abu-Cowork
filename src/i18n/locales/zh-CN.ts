@@ -98,6 +98,7 @@ const zhCN: TranslationDict = {
     scheduledTasks: '定时任务',
     triggers: '监听事件',
     toolbox: '工具箱',
+    appCenter: '应用中心',
     recents: '最近',
     searchPlaceholder: '搜索对话...',
     noSessionsYet: '暂无会话',
